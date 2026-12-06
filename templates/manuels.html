@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, page_hero with context %}
+{% block content %}
+{{ page_hero(t.manuals_title, t.manuals_lead, t.nav_manuels) }}
+<section class="section">
+  <div class="wrap">
+    <div id="manuels-list" class="grid cols-2" aria-live="polite">
+      {% if api_base %}<div class="skeleton"></div><div class="skeleton"></div>{% endif %}
+    </div>
+    {% if not api_base %}<p class="alert">{{ t.manuals_empty }}</p>{% endif %}
+    <p id="fallback" class="alert" hidden>{{ t.unavailable }}</p>
+    <noscript><p class="alert">{{ t.no_js }}</p></noscript>
+  </div>
+</section>
+{% endblock %}

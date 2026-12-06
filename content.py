@@ -30,6 +30,8 @@ PAGES = [
     ("documents", "nav_docs", True),
     ("annuaire", "nav_directory", True),
     ("regions", "nav_regions", True),
+    ("manuels", "nav_manuels", True),  # manuels homologués : contenu chargé par JavaScript (donnée de l'application)
+    ("statistiques", "nav_stats", True),  # chiffres publics : contenu chargé par JavaScript (donnée de l'application)
     ("galerie", "nav_gallery", True),
     ("contact", "nav_contact", True),
     ("mentions", "nav_legal", True),
@@ -929,4 +931,35 @@ T["ar"].update({
         {"q": "هل يمكن تتبع طلب الانخراط؟", "a": "نعم: يتيح رمز المتابعة المسلّم عند الإيداع الاطلاع على حالة الطلب دون حساب."},
     ],
     "guide_track": "تتبع طلب الانخراط", "guide_verify": "التحقق من وثيقة",
+})
+
+# ---- manuels homologués, chiffres publics (données lues en direct sur l'application) ----
+T["fr"].update({
+    "nav_manuels": "Manuels homologués", "nav_stats": "Chiffres de la PSIE",
+    "desc_manuels": ("Liste des manuels scolaires homologués par la Commission Nationale de Validation des Manuels "
+                     "et du Suivi des Programmes (CNVSP)."),
+    "manuals_title": "Manuels scolaires homologués",
+    "manuals_lead": "Les manuels validés par la CNVSP pour les écoles des organisations membres de la PSIE.",
+    "manuals_empty": "La liste des manuels homologués sera bientôt publiée.",
+    "manual_subject": "Matière", "manual_level": "Niveau", "manual_publisher": "Éditeur", "manual_date": "Homologué le",
+    "desc_statistiques": "Quelques chiffres publics sur les écoles, élèves et personnels des organisations membres de la PSIE.",
+    "stats_title": "Chiffres de la PSIE",
+    "stats_lead": "Des chiffres globaux, agrégés toutes organisations confondues : jamais de chiffre par organisation.",
+    "stats_schools": "écoles déclarées", "stats_students": "élèves scolarisés", "stats_staff": "membres du personnel",
+    "stats_success": "taux de réussite aux examens", "stats_collection": "taux de recouvrement des cotisations",
+    "stats_year": "Chiffres de l'année {annee}.",
+})
+T["ar"].update({
+    "nav_manuels": "الكتب المدرسية المعتمدة", "nav_stats": "أرقام المنصة",
+    "desc_manuels": "قائمة الكتب المدرسية التي اعتمدتها اللجنة الوطنية لاعتماد الكتب ومتابعة البرامج (CNVSP).",
+    "manuals_title": "الكتب المدرسية المعتمدة",
+    "manuals_lead": "الكتب التي اعتمدتها اللجنة الوطنية لمدارس المنظمات الأعضاء في المنصة.",
+    "manuals_empty": "ستنشر قائمة الكتب المعتمدة قريبا.",
+    "manual_subject": "المادة", "manual_level": "المستوى", "manual_publisher": "الناشر", "manual_date": "تاريخ الاعتماد",
+    "desc_statistiques": "بعض الأرقام العامة حول المدارس والتلاميذ والعاملين في المنظمات الأعضاء في المنصة.",
+    "stats_title": "أرقام المنصة",
+    "stats_lead": "أرقام إجمالية لكل المنظمات معا: لا تُنشر أبدا أرقام خاصة بمنظمة بعينها.",
+    "stats_schools": "مدرسة معلنة", "stats_students": "تلميذا متمدرسا", "stats_staff": "عاملا",
+    "stats_success": "نسبة النجاح في الامتحانات", "stats_collection": "نسبة تحصيل الاشتراكات",
+    "stats_year": "أرقام سنة {annee}.",
 })

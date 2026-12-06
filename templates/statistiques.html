@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, page_hero with context %}
+{% block content %}
+{{ page_hero(t.stats_title, t.stats_lead, t.nav_stats) }}
+<section class="stats">
+  <div class="wrap">
+    <div id="stats-publiques" class="grid" data-stagger aria-live="polite">
+      <div class="stat" data-reveal><span class="num" id="stat-ecoles">—</span><span class="lbl">{{ t.stats_schools }}</span></div>
+      <div class="stat" data-reveal><span class="num" id="stat-eleves">—</span><span class="lbl">{{ t.stats_students }}</span></div>
+      <div class="stat" data-reveal><span class="num" id="stat-personnel">—</span><span class="lbl">{{ t.stats_staff }}</span></div>
+      <div class="stat" data-reveal><span class="num" id="stat-reussite">—</span><span class="lbl">{{ t.stats_success }}</span></div>
+      <div class="stat" data-reveal><span class="num" id="stat-recouvrement">—</span><span class="lbl">{{ t.stats_collection }}</span></div>
+    </div>
+    <p id="stats-year" class="muted" data-template="{{ t.stats_year }}"></p>
+    <p id="fallback" class="alert" hidden>{{ t.unavailable }}</p>
+    <noscript><p class="alert">{{ t.no_js }}</p></noscript>
+  </div>
+</section>
+{% endblock %}

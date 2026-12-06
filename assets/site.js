@@ -11,8 +11,10 @@
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var LABELS = {
-    fr: { fondateur: "Membre fondateur", ordinaire: "Membre ordinaire", honneur: "Membre d'honneur", none: "Aucune actualité pour le moment.", read: "Lire la suite", close: "Fermer" },
-    ar: { fondateur: "عضو مؤسس", ordinaire: "عضو عادي", honneur: "عضو شرف", none: "لا توجد أخبار حاليا.", read: "اقرأ المزيد", close: "إغلاق" }
+    fr: { fondateur: "Membre fondateur", ordinaire: "Membre ordinaire", honneur: "Membre d'honneur", none: "Aucune actualité pour le moment.", read: "Lire la suite", close: "Fermer",
+          manuals_none: "Aucun manuel homologué publié pour le moment." },
+    ar: { fondateur: "عضو مؤسس", ordinaire: "عضو عادي", honneur: "عضو شرف", none: "لا توجد أخبار حاليا.", read: "اقرأ المزيد", close: "إغلاق",
+          manuals_none: "لا يوجد كتاب معتمد منشور حاليا." }
   }[lang];
 
   function el(tag, className, text) {
@@ -203,6 +205,46 @@
     box.appendChild(el("h2", "", pick(item.titre)));
     box.appendChild(el("p", "muted", item.date));
     box.appendChild(el("div", "prose", pick(item.contenu)));
+  }
+
+  // ---------- Manuels homologués, chiffres publics ----------
+  function manualCard(m) {
+    var card = el("article", "card doc tilt");
+    card.appendChild(el("h3", "", m.titre || ""));
+    var meta = [m.matiere, m.niveau, m.editeur].filter(Boolean).join(" · ");
+    if (meta) card.appendChild(el("p", "muted", meta));
+    if (m.date_homologation) card.appendChild(el("p", "", m.date_homologation));
+    return card;
+  }
+
+  function renderManuals(data) {
+    var box = document.getElementById("manuels-list");
+    if (!box) return;
+    clear(box);
+    var list = Array.isArray(data.manuels_homologues) ? data.manuels_homologues : [];
+    if (!list.length) { box.appendChild(el("p", "muted", LABELS.manuals_none)); return; }
+    list.forEach(function (m, i) {
+      var card = manualCard(m);
+      card.setAttribute("data-reveal", "");
+      card.style.setProperty("--i", String(i % 6));
+      box.appendChild(card);
+      requestAnimationFrame(function () { card.classList.add("in"); });
+    });
+  }
+
+  function renderStatsPage(data) {
+    var s = data.statistiques || {};
+    var fields = {
+      "stat-ecoles": s.ecoles, "stat-eleves": s.eleves, "stat-personnel": s.personnel,
+      "stat-reussite": s.taux_reussite != null ? s.taux_reussite + " %" : null,
+      "stat-recouvrement": s.taux_recouvrement != null ? s.taux_recouvrement + " %" : null
+    };
+    Object.keys(fields).forEach(function (id) {
+      var node = document.getElementById(id);
+      if (node && fields[id] !== null && fields[id] !== undefined) node.textContent = String(fields[id]);
+    });
+    var year = document.getElementById("stats-year");
+    if (year && s.annee && year.dataset.template) year.textContent = year.dataset.template.replace("{annee}", String(s.annee));
   }
 
   // ---------- Questionnaire « Mon organisation peut-elle adhérer ? » ----------
@@ -490,7 +532,7 @@
     if (f) f.hidden = false;
   }
 
-  if (!api || ["index", "membres", "actualites", "actualite"].indexOf(page) === -1) return;
+  if (!api || ["index", "membres", "actualites", "actualite", "manuels", "statistiques"].indexOf(page) === -1) return;
 
   var controller = new AbortController();
   var timer = setTimeout(function () { controller.abort(); }, 10000);
@@ -501,6 +543,8 @@
       if (page === "index") { renderHomeNews(data); renderLiveStats(data); }
       else if (page === "membres") renderMembers(data);
       else if (page === "actualites") renderNewsList(data);
+      else if (page === "manuels") renderManuals(data);
+      else if (page === "statistiques") renderStatsPage(data);
       else renderNewsItem(data);
     })
     .catch(fail)
